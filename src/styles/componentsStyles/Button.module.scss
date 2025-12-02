@@ -1,0 +1,112 @@
+@use "../mixins/mixins" as globalmixins;
+@use "sass:map";
+
+// ---------------------------------------------
+// BASE BUTTON
+// ---------------------------------------------
+.button {
+  font-weight: 600;
+  padding: 0.75rem 1.2rem;
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  transition: background 0.2s, opacity 0.2s;
+  cursor: pointer;
+  border: none;
+
+  @include globalmixins.Component_Size(".button");
+}
+
+// ---------------------------------------------
+// VARIANT CONFIG
+// ---------------------------------------------
+$button-variants: (
+  primary: (
+    bg: var(--primary),
+    text: white,
+    hover-bg: var(--primary-hover),
+    hover-text: var(--primary)
+  ),
+  secondary: (
+    bg: var(--secondary),
+    text: var(--text),
+    hover-bg: var(--secondary-hover),
+    hover-text: var(--text)
+  ),
+  success: (
+    bg: var(--custom-green-foreground),
+    text: var(--custom-green-foreground),
+    hover-bg: var(--custom-green),
+    hover-text: var(--custom-green-foreground)
+  ),
+  danger: (
+    bg: var(--custom-red-foreground),
+    text: var(--custom-red-foreground),
+    hover-bg: var(--custom-red),
+    hover-text: var(--custom-red-foreground)
+  )
+);
+
+// ---------------------------------------------
+// MIXIN TO GENERATE STYLES
+// ---------------------------------------------
+@mixin button-variant($type, $config) {
+  $bg: map.get($config, bg);
+  $text: map.get($config, text);
+  $hover-bg: map.get($config, hover-bg);
+  $hover-text: map.get($config, hover-text);
+
+  @if $type == fill {
+    background: $bg;
+    color: $text;
+
+    &:hover {
+      background: $hover-bg;
+      color: $hover-text;
+    }
+  }
+
+  @else if $type == outline {
+    background: transparent;
+    border: 1px solid $bg;
+    color: $bg;
+
+    &:hover {
+      background: $hover-bg;
+    }
+  }
+
+  @else if $type == link {
+    background: transparent;
+    border: none;
+    color: $bg;
+
+    &:hover {
+      background: $hover-bg;
+    }
+  }
+}
+
+// ---------------------------------------------
+// AUTO-GENERATE VARIANTS
+// ---------------------------------------------
+@each $variant, $config in $button-variants {
+  .fill{
+
+    &.#{$variant} {
+      @include button-variant(fill, $config);
+    }
+  }
+
+  .outline{
+    &.#{$variant} {
+      @include button-variant(outline, $config);
+    }
+  }
+
+  .link{
+    &.#{$variant} {
+      @include button-variant(link, $config);
+    }
+  }
+}

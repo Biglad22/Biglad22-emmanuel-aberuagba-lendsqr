@@ -1,0 +1,111 @@
+@use "theme";
+@use "utilities/utilities";
+@use "mixins/mixins" as globalmixins;
+@import url('https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,100..900;1,100..900&family=Work+Sans:ital,wght@0,100..900;1,100..900&display=swap');
+
+.inverse-text{
+  @include globalmixins.Text_Emphasis($color:var(--strong-text), $weight:400);
+}
+.high-emphasis-text{
+  @include globalmixins.Text_Emphasis($weight:500);
+}
+.medium-emphasis-text{
+  @include globalmixins.Text_Emphasis($weight:400);
+}
+.low-emphasis-text{
+  @include globalmixins.Text_Emphasis($weight:300);
+}
+
+
+// BOX-SIZING
+.box-border {
+    box-sizing: border-box;
+}
+
+.box-content {
+    box-sizing: content-box;
+}
+
+// CURSOR STYLE
+.cursor-pointer{
+  cursor: pointer;
+}
+
+.truncate {
+  overflow: hidden;       
+  white-space: nowrap;    
+  text-overflow: ellipsis; 
+}
+
+.underline{
+  text-decoration: underline;
+}
+
+.overflow-x-hidden{
+  overflow-x: hidden;
+}
+
+.overflow-x-auto{
+  overflow-x: auto;
+}
+
+.overflow-y-hidden{
+  overflow-y: hidden;
+}
+
+.overflow-y-auto{
+  overflow-y: auto;
+}
+
+.text-nowrap{
+  white-space: nowrap;
+}
+
+.text-wrap{
+  white-space: wrap;
+}
+
+.basic-card-Wrapper{
+  @include globalmixins.card_surface()
+}
+
+.hide-scroller::-webkit-scrollbar{
+  display: none;
+}
+
+.object-cover{
+  object-fit: cover;
+}
+.object-center{
+  object-position: center;
+}
+
+.font-work-sans {
+  font-family: "Work Sans", sans-serif;
+  font-optical-sizing: auto;
+  font-style: normal;
+}
+
+.font-roboto {
+  font-family: "Roboto", sans-serif;
+  font-optical-sizing: auto;
+  font-style: normal;
+  font-variation-settings:"wdth" 100;
+}
+// Smooth transition utility
+.transition-smooth {
+  transition-property: all;
+  transition-duration: 300ms;
+  transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+  transition-delay: 0ms;
+}
+
+
+// Optional: rotation states
+.rotate {
+  @include globalmixins.rotate(0deg);
+
+  &.open {
+    @include globalmixins.rotate(180deg);
+  }
+}

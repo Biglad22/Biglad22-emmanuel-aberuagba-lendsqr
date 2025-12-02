@@ -1,0 +1,24 @@
+$radius: (
+  "none": 0,
+  "xs": 2px,
+  "sm": 4px,
+  "md": 8px,
+  "lg": 12px,
+  "xl": 16px,
+  "2xl": 24px,
+  "3xl": 32px,
+  "round": 9999px,  // perfect circle for avatars
+  "full": 9999px    // fully rounded container
+);
+
+$corners: (
+  "": (border-radius), // default rounded-md
+  t: (border-top-left-radius, border-top-right-radius),
+  b: (border-bottom-left-radius, border-bottom-right-radius),
+  l: (border-top-left-radius, border-bottom-left-radius),
+  r: (border-top-right-radius, border-bottom-right-radius),
+  tl: (border-top-left-radius),
+  tr: (border-top-right-radius),
+  bl: (border-bottom-left-radius),
+  br: (border-bottom-right-radius)
+);

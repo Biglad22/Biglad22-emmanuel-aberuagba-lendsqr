@@ -1,0 +1,40 @@
+@use "./styles/index" as customs;
+*{
+  margin:0;
+  padding:0;
+  box-sizing: border-box;
+  line-height: 100%;
+  
+  &:focus{
+    outline-color: var(--primary);
+  }
+}
+
+html{
+  font-family: var(--font-family-base);
+}
+
+:root {
+  color:var(--text);
+}
+
+button{
+  text-transform: uppercase;
+  cursor: pointer;
+  background-color: unset;
+  border: unset;
+  font-family: "Roboto", sans-serif;
+}
+
+a{
+  text-decoration: none;
+}
+
+::-webkit-scrollbar{
+  width: 3px;
+  height: 3px;
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--primary);
+}

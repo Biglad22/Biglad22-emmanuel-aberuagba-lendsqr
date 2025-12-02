@@ -1,0 +1,27 @@
+.pl-bars {
+  display: flex;
+  gap: 6px;
+  align-items: center;
+  height: 40px;
+}
+
+.pl-bars__bar {
+  width: 6px;
+  height: 15px;
+  background-color: var(--primary, #1f80ff);
+  border-radius: 1px;
+  transform-origin: center center;
+  animation: pl-bars-pulse 0.9s ease-in-out infinite;
+  opacity: 0.85;
+}
+
+@keyframes pl-bars-pulse {
+  0%, 100% {
+    transform: scaleY(0.45);
+    opacity: 0.6;
+  }
+  50% {
+    transform: scaleY(1.6);
+    opacity: 1;
+  }
+}

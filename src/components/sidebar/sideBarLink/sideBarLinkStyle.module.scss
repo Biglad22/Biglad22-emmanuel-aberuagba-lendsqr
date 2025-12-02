@@ -1,0 +1,29 @@
+
+
+.wrapper{
+    --isActive-bg: var(--primary-hover);
+    --isActive-text: var(--secondary);
+    --inActive-text: hsl(var(--secondary-hsl)/0.63);
+    
+    border-left: solid 3px transparent;
+    color: var(--inActive-text);
+
+    .hoverable{
+        cursor: pointer;
+        &:hover{
+        background-color: var(--isActive-bg);
+        color: var(--text);
+    }}
+
+    &.isActive{
+        color: var(--isActive-text);
+        background-color: var(--isActive-bg);
+        border-left-color: var(--primary);
+        &.hoverable{
+
+            &:hover{
+                color: var(--primary);
+            }
+        }
+    }
+}

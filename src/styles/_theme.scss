@@ -1,0 +1,164 @@
+:root {
+  // --------------------------
+  // HSL COLORS
+  // --------------------------
+  --primary-hsl: 180 60% 51%;
+  --secondary-hsl: 220 58% 31%;
+  --accent-hsl: 224 20% 41%;
+
+  --primary: hsl(var(--primary-hsl) / 1);
+  --primary-hover: hsl(var(--primary-hsl) / 0.06);
+  --primary-active: hsl(var(--primary-hsl) / 0.3);
+
+  --secondary: hsl(var(--secondary-hsl) / 1);
+  --secondary-hover :hsl(var(--secondary-hsl)/0.06)
+
+  --accent: hsl(var(--accent-hsl) / 1);
+
+  // --------------------------
+  // TEXT COLORS
+  // --------------------------
+  
+  --text-light-hsl: 224 20% 41% ;
+  --text-dark-hsl: 224 25% 70%;
+  --text-light: hsl(var(--text-light-hsl));
+  --text-dark: hsl(var(--text-dark-hsl));
+  --text-muted-light: hsl(var(--text-light-hsl) / 0.6);
+  --text-muted-dark: hsl(var(--text-dark-hsl) / 0.6);
+  --text-inverse-light: var(--text-dark);
+  --text-inverse-dark: var(--text-light);
+  --strong-text-light: hsla(0, 0%, 0%, 0.8);
+  --strong-text-dark: hsla(255, 100%, 100%, 0.8);
+
+  // --------------------------
+  // BORDERS & DIVIDERS
+  // --------------------------
+  --border: hsl(var(--secondary-hsl) / 0.1);
+  --border-low: hsl(var(--secondary-hsl) / 0.06);
+  --divider: hsl(var(--secondary-hsl) / 0.01);
+
+  // --------------------------
+  // SURFACES / BACKGROUNDS
+  // --------------------------
+  --background-light-hsl: 0 0% 98%;
+   --background-dark-hsl: 0 0% 12%;
+
+  --background-light: hsla(var(--background-light-hsl));
+  --background-dark: hsla(var(--background-light-hsl));
+  --surface-light: hsla(0, 0%, 100%, 1);
+  --surface-dark: hsla(0, 0%, 15%, 1);
+  --surface-hover-light: hsla(0, 0%, 95%, 1);
+  --surface-hover-dark: hsla(0, 0%, 18%, 1);
+  --surface-active-light: hsla(0, 0%, 90%, 1);
+  --surface-active-dark: hsla(0, 0%, 20%, 1);
+
+  // --------------------------
+  // OVERLAYS
+  // --------------------------
+  --overlay-light: hsla(0, 0%, 0%, 0.05);
+  --overlay-dark: hsla(0, 0%, 0%, 0.3);
+
+  // --------------------------
+  // SHADOWS
+  // --------------------------
+  --shadow-light-x: 3px 5px 20px
+   hsla(0, 0%, 0%, 0.04);
+  --shadow-light-y: 0 5px 20px hsla(0, 0%, 0%, 0.04);
+
+
+  // Dark shadows (optional)
+   --shadow-dark-x: 3px 0px 20px hsla(0, 0%, 0%, 0.5);
+  --shadow-dark-y: 0 5px 20px hsla(0, 0%, 0%, 0.5);
+
+  // -----------------------
+  // CUSTOM COLORS
+  // -----------------------
+    --custom-purple-hsl:292 100% 55%;
+    --custom-lavender-hsl:256 100% 55%;
+    --custom-orange-hsl:9 90% 61%;
+    --custom-pink-hsl: 345 100% 60%;
+    --custom-green-hsl: 137 60% 51%;
+    --custom-red-hsl: 345 97% 45%;
+    --custom-yellow-hsl: 46 100% 46%;
+
+    --custom-purple-foreground:hsl(var(--custom-purple-hsl));
+    --custom-lavender-foreground:hsl(var(--custom-lavender-hsl));
+    --custom-orange-foreground:hsl(var(--custom-orange-hsl));
+    --custom-pink-foreground:hsl(var(--custom-pink-hsl));
+    --custom-green-foreground:hsl(var(--custom-green-hsl));
+    --custom-red-foreground:hsl(var(--custom-red-hsl));
+    --custom-yellow-foreground:hsl(var(--custom-yellow-hsl));
+
+    --custom-green: hsl(var(--custom-green-hsl) / 0.1);
+    --custom-yellow: hsl(var(--custom-yellow-hsl) / 0.1);
+    --custom-red: hsl(var(--custom-red-hsl) / 0.1);
+    --custom-purple: hsl(var(--custom-purple-hsl) / 0.1);
+    --custom-lavender: hsl(var(--custom-lavender-hsl) / 0.1);
+    --custom-orange: hsl(var(--custom-orange-hsl) / 0.1);
+    --custom-pink: hsl(var(--custom-pink-hsl) / 0.1);
+
+    --font-family-base: "Work Sans", "Roboto", sans-serif, "Inter", "Helvetica Neue", Arial, sans-serif;
+}
+
+// --------------------------
+// DARK MODE ROOT
+// --------------------------
+// @media (prefers-color-scheme: dark) {
+//   :root{
+//     --primary: hsl(var(--primary-hsl) / 1);
+//     --primary-hover: hsl(var(--primary-hsl) / 0.8);
+//     --primary-active: hsl(var(--primary-hsl) / 0.6);
+
+//     --secondary: hsl(var(--secondary-hsl) / 1);
+//     --accent: hsl(var(--accent-hsl) / 1);
+
+//     --text: var(--text-dark);
+//     --text-muted: var(--text-muted-dark);
+//     --text-inverse: var(--text-inverse-dark);
+
+//     --background: var(--background-dark);
+//     --surface: var(--surface-dark);
+//     --surface-hover: var(--surface-hover-dark);
+//     --surface-active: var(--surface-active-dark);
+
+//     --border: hsl(var(--accent-hsl) / 0.6);
+//     --border-low: hsl(var(--accent-hsl) / 0.83);
+//     --divider: hsl(var(--accent-hsl) / 0.3);
+
+//     --overlay: var(--overlay-dark);
+//     --shadow: var(--shadow-dark);
+//   }
+// }   
+
+// --------------------------
+// LIGHT MODE ROOT
+// --------------------------
+// @media (prefers-color-scheme: light) {
+  :root{
+    --primary: hsl(var(--primary-hsl) / 1);
+
+    --secondary: hsl(var(--secondary-hsl) / 1);
+    --accent: hsl(var(--accent-hsl) / 1);
+
+    --text: var(--text-light);
+    --text-muted: var(--text-muted-light);
+    --text-inverse: var(--text-inverse-light);
+    --strong-text: var(--strong-text-light);
+
+    --background-hsl: var(--background-light-hsl);
+    --background: var(--background-light);
+    --surface: var(--surface-light);
+    --surface-hover: var(--surface-hover-light);
+    --surface-active: var(--surface-active-light);
+
+    --border: hsl(var(--accent-hsl) / 0.1);
+    --border-low: hsl(var(--accent-hsl) / 0.06);
+    --divider: hsl(var(--accent-hsl) / 0.01);
+
+    --overlay: var(--overlay-light);
+
+    --shadow-x: var(--shadow-light-x);
+    --shadow-y: var(--shadow-light-y);
+
+  }
+// }

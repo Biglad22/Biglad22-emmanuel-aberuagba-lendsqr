@@ -1,0 +1,8 @@
+@use "../../../../styles/mixins/mixins" as globalmixins;
+
+
+.badge{
+    font-weight: 400;
+}
+
+@include globalmixins.User_Status(".badge");

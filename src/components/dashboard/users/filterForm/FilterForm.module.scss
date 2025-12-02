@@ -1,0 +1,5 @@
+@use "../../../../styles/mixins/mixins" as globalmixins;
+
+.wrapper{
+    @include globalmixins.card_surface()
+}

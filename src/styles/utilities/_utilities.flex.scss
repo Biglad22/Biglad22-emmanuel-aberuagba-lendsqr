@@ -1,0 +1,40 @@
+@use "../tokens/token.size" as size;
+@use "../mixins/mixins.breakpoint" as bp;
+@use "../tokens/token_flex" as flex;
+// _utilities.flex.scss
+
+@mixin utility($class, $prop, $value) {
+  @include bp.respond($class, $prop, $value);
+}
+
+@include utility("flex", "display", flex);
+@include utility("flex-1", "flex", 1 1 0%);
+@include utility("flex-1", "flex", 1 1 0%);
+
+
+@each $key, $value in flex.$flex-wraps{
+  @include utility("flex-#{$key}", "flex-wrap", $value);
+}
+
+@each $key, $value in flex.$flex-directions{
+  @include utility("flex-#{$key}", "flex-direction", $value);
+}
+
+// ALIGN-ITEMS
+@each $key, $value in flex.$flex-alignment {
+  @include utility("items-#{$key}", "align-items", $value);
+}
+
+// JUSTIFY-CONTENT
+@each $key, $value in flex.$flex-alignment {
+  @include utility("justify-#{$key}", "justify-content", $value);
+}
+
+// ORDER
+@each $key, $value in flex.$flex-order {
+  @include utility("order-#{$key}", "order", $value);
+}
+
+@each $key, $value in size.$size-scale {
+  @include utility("gap-#{$key}", "gap", $value);
+}

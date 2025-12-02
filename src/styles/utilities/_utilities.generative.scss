@@ -1,0 +1,160 @@
+@use "../tokens/token.display" as display;
+@use "../tokens/token.size" as size;
+@use "../tokens/token_position" as position;
+@use "../tokens/token_color" as color;
+@use "../tokens/token_radius" as radius;
+@use "../tokens/token_fontweigth" as fontweight;
+@use "../tokens/tokens_breakpoints" as bp_tokens;
+@use "../tokens/token_textsizes" as textsize;
+@use "../tokens/text_transform" as transform;
+@use "../mixins/mixins.breakpoint" as bp;
+@use "../tokens//token_text_alignments" as text_alignments;
+@use "../tokens//token_shadows" as shadows;
+
+// DISPLAY
+@each $key, $value in display.$display-types {
+  @include bp.respond("#{$key}", "display", $value);
+}
+
+// SIZING
+@each $key, $value in size.$width-scale {
+  @include bp.respond("w-#{$key}", "width", $value);
+  @include bp.respond("min-w-#{$key}", "min-width", $value);
+  @include bp.respond("max-w-#{$key}", "max-width", $value);
+}
+
+// SIZING
+@each $key, $value in size.$height-scale {
+  @include bp.respond("h-#{$key}", "height", $value);
+  @include bp.respond("min-h-#{$key}", "min-height", $value);
+  @include bp.respond("max-h-#{$key}", "max-height", $value);
+}
+
+// COLORS
+@each $key, $value in color.$colors {
+  @include bp.respond("bg-#{$key}", "background-color", $value);
+  @include bp.respond("text-#{$key}", "color", $value);
+  @include bp.respond("border-#{$key}", "border-color", $value);
+}
+
+// TEXT ALIGNMENT
+@each $key, $value in text_alignments.$scale{
+    @include bp.respond("text-#{$key}", "text-align", $value);
+} 
+
+// SHADOWS
+@each $key, $value in shadows.$scale{
+    @include bp.respond("shadow-#{$key}", "box-shadow", $value);
+} 
+
+// PADDING / MARGIN / INSET
+@each $key, $value in size.$size-scale {
+  // Responsive
+  @include bp.respond("p-#{$key}", "padding", $value);
+  @include bp.respond("m-#{$key}", "margin", $value);
+  @include bp.respond("inset-#{$key}", "inset", $value);
+  @include bp.respond("border-#{$key}", "border-width", $value);
+  @include bp.respond("border-#{$key}", "border-style", "solid");
+}
+
+@each $key, $value in size.$width-scale {
+  // Responsive
+  @include bp.respond("px-#{$key}", "padding-inline", $value);
+  
+  @include bp.respond("pl-#{$key}", "padding-left", $value);
+  @include bp.respond("pr-#{$key}", "padding-right", $value);
+
+  @include bp.respond("m-#{$key}", "margin", $value);
+  @include bp.respond("mx-#{$key}", "margin-inline", $value);
+
+  @include bp.respond("ml-#{$key}", "margin-left", $value);
+  @include bp.respond("mr-#{$key}", "margin-right", $value);
+
+  @include bp.respond("border-l-#{$key}", "border-left-width", $value);
+  @include bp.respond("border-l-#{$key}", "border-left-style", "solid");
+
+  @include bp.respond("border-r-#{$key}", "border-right-width", $value);
+  @include bp.respond("border-r-#{$key}", "border-right-style", "solid");
+  
+  @include bp.respond("left-#{$key}", "left", $value);
+  @include bp.respond("right-#{$key}", "right", $value);
+   @include bp.respond("-left-#{$key}", "left", -$value);
+  @include bp.respond("-right-#{$key}", "right", -$value);
+  @include bp.respond("inset-#{$key}", "inset", $value);
+  @include bp.respond("inset-x-#{$key}", "inset-inline", $value);
+
+
+  @include bp.respond("space-x-#{$key} > * + *", "margin-left", $value);
+}
+
+@each $key, $value in size.$height-scale {
+  @include bp.respond("py-#{$key}", "padding-block", $value);
+  @include bp.respond("pt-#{$key}", "padding-top", $value);
+  @include bp.respond("pb-#{$key}", "padding-bottom", $value);
+  
+  @include bp.respond("my-#{$key}", "margin-block", $value);
+  @include bp.respond("mt-#{$key}", "margin-top", $value);
+  @include bp.respond("mb-#{$key}", "margin-bottom", $value);
+
+  @include bp.respond("top-#{$key}", "top", $value);
+  @include bp.respond("bottom-#{$key}", "bottom", $value);
+  @include bp.respond("-top-#{$key}", "top", -$value);
+  @include bp.respond("-bottom-#{$key}", "bottom", -$value);
+  @include bp.respond("inset-y-#{$key}", "inset-block", $value);
+  @include bp.respond("space-y-#{$key} > * + *", "margin-top", $value);
+
+  @include bp.respond("border-t-#{$key}", "border-top-width", $value);
+  @include bp.respond("border-t-#{$key}", "border-top-style", "solid");
+
+ @include bp.respond("border-b-#{$key}", "border-bottom-width", $value);
+  @include bp.respond("border-b-#{$key}", "border-bottom-style", "solid");
+}
+
+// POSITION
+@each $key, $value in position.$positions {
+  @include bp.respond("#{$key}", "position", $value);
+}
+
+// Z_INDEX
+@each $key, $value in position.$z_index {
+  @include bp.respond("z-#{$key}", "z-index", $value);
+}
+
+// TEXT SIZES
+@each $key, $value in textsize.$text-sizes {
+  @include bp.respond("text-#{$key}", "font-size", $value);
+}
+
+
+
+// FONT WEIGHT
+@each $key, $value in fontweight.$font-weights {
+  @include bp.respond("font-#{$key}", "font-weight", $value);
+}
+
+// TEXT TRANSFORMS
+@each $key, $value in transform.$text-transforms {
+  @include bp.respond("#{$key}", "text-transform", $value);
+}
+
+// border-radius
+@each $corner, $props in radius.$corners {
+  @each $key, $value in radius.$radius {
+
+    // Class name: rounded, rounded-sm, rounded-t-md, rounded-br-lg, etc.
+    $class: if($corner == "", "rounded-#{$key}", "rounded-#{$corner}-#{$key}");
+
+    @each $prop in $props {
+      @include bp.respond("#{$class}", #{$prop}, $value)
+    }
+  }
+}
+
+
+// TRANSLATION / TRANSFORM
+@each $key, $value in size.$size-scale {
+  @include bp.respond("translate-x-#{$key}", "transform", "translateX(#{$value})");
+  @include bp.respond("translate-y-#{$key}", "transform", "translateY(#{$value})");
+  @include bp.respond("-translate-x-#{$key}", "transform", "translateX(-#{$value})");
+  @include bp.respond("-translate-y-#{$key}", "transform", "translateY(-#{$value})");
+}

@@ -1,0 +1,12 @@
+// _tokens.display.scss
+
+$display-types: (
+  "block": block,
+  "inline": inline,
+  "inline-block": inline-block,
+  "flex": flex,
+  "grid": grid,
+  "inline-flex": inline-flex,
+  "hidden": none,
+  "contents":contents,
+);

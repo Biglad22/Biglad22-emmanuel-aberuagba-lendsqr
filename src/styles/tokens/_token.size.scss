@@ -1,0 +1,59 @@
+$size-scale: (
+  // spacing scale
+  s0: 0,
+  page: 7.5vmin,
+  s025: 1px,  // 
+  s05: 2px,  // 0.5
+  s1: 4px,
+  s15: 6px,  // 1.5
+  s2: 8px,
+  s25: 10px,
+  s3: 12px,
+  s35: 14px,
+  s4: 16px,
+  s5: 20px,
+  s6: 24px,
+  s8: 32px,
+  s10: 40px,
+  s12: 48px,
+  s16: 64px,
+  s20: 80px,
+  s24: 96px,
+  s32: 128px,
+  s40: 160px,
+  s50:200px,
+  s55:220px,
+  s60: 240px,
+  s67 : 270px,
+
+  // percentages
+  half: 50%,
+  third: 33.33%,
+  quarter: 25%,
+  fifth: 20%,
+  two-fifth: 40%,
+  three-tenth: 30%,
+  seven-tenth: 70%,
+  eight-tenth: 80%,
+
+  fit: "fit-content",
+  full: 100%,
+  screen: 100vmax,
+  auto: auto
+);
+
+// width scale – override screen to 100vh
+$width-scale: map-merge(
+  $size-scale,
+  (
+    screen: 100vw
+  )
+);
+
+// Height scale – override screen to 100vh
+$height-scale: map-merge(
+  $size-scale,
+  (
+    screen: 100vh
+  )
+);

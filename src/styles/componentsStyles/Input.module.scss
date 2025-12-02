@@ -1,0 +1,3 @@
+@use "../mixins/mixins" as globalmixins;
+
+@include globalmixins.Component_Size(".input");

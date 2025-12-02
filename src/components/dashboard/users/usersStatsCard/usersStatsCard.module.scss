@@ -1,0 +1,11 @@
+@use "../../../../styles/mixins/mixins" as globalmixins;
+
+.card-wrapper{
+    @include globalmixins.card_surface();
+
+    h3, p{
+        line-height: 100%;
+    }
+}
+
+@include globalmixins.card_theme(".card-icon")

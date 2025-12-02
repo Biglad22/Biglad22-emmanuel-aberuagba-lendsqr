@@ -1,0 +1,25 @@
+
+.table-wrapper{
+    height: auto;
+    overflow-x: auto;
+    table { 
+        border-collapse: separate;   /* important */
+        border-spacing: 0px;
+        width: max-content;
+        table-layout: auto;
+        th, td{
+          padding-block: 16px;
+          padding-inline:10px;
+          white-space: nowrap;
+        }
+        td {
+            border-bottom: 1px solid #ddd;
+        }
+
+        tr:last-child td {
+            border-bottom: none; /* no divider after last row */
+        }
+    }
+}
+
+

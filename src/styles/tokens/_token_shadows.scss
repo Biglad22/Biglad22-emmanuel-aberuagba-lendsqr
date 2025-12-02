@@ -1,0 +1,6 @@
+// Shadow scale mapped to root variables
+$scale: (
+  "x": var(--shadow-x),
+  "y": var(--shadow-y),
+  "none": none,
+);

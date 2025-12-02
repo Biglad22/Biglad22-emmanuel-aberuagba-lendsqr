@@ -1,0 +1,39 @@
+@use "../tokens/tokens_breakpoints" as bp;
+@use "../tokens/token_interactions_psuedos" as interaction;
+
+@mixin respond($utility-class, $property, $value) {
+
+  // Default (no breakpoint)
+  .#{$utility-class} {
+    #{$property}: #{$value};
+  }
+
+  // Loop through breakpoints
+  @each $bp-name, $bp-size in bp.$breakpoints {
+    @media (min-width: $bp-size) {
+      .#{$bp-name}\:#{$utility-class} {
+        #{$property}: #{$value} !important;
+      }
+
+      @each $action, $state-value in interaction.$interaction-states{
+        .#{$bp-name}\:#{$action}\:#{$utility-class}{
+          &:#{$state-value}{
+            #{$property}: #{$value} !important;
+          }
+        } 
+
+      }
+    }
+  }
+
+  @each $action, $state-value in interaction.$interaction-states{
+    .#{$action}\:#{$utility-class}{
+      &:#{$state-value}{
+        #{$property}: #{$value};
+      }
+    } 
+
+  }
+
+
+}

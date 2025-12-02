@@ -1,0 +1,40 @@
+
+$colors: (
+  "primary": var(--primary),
+  "secondary": var(--secondary),
+  "accent": var(--accent),
+
+  "secondary-hover": var(--secondary-hover),
+  "primary-hover": var(--primary-hover),
+
+  "success": var(--custom-green),
+  "warning": var(--custom-yellow),
+  "error": var(--custom-red),
+
+  "custom-green-foreground": var(--custom-green-foreground),
+  "custom-yellow-foreground": var(--custom-yellow-foreground),
+  "custom-red-foreground": var(--custom-red-foreground),
+  "custom-purple-foreground":var(--custom-purple-foreground),
+  "custom-lavender-foreground":var(--custom-lavender-foreground),
+  "custom-orange-foreground":var(--custom-orange-foreground),
+  "custom-pink-foreground":var(--custom-pink-foreground),
+
+  "custom-green": var(--custom-green),
+  "custom-yellow": var(--custom-yellow),
+  "custom-red": var(--custom-red),
+  "custom-purple":var(--custom-purple),
+  "custom-lavender":var(--custom-lavender),
+  "custom-orange":var(--custom-orange),
+  "custom-pink":var(--custom-pink),
+
+  "surface": var(--surface),
+  "background": var(--background),
+  "text": var(--text),
+  "text-muted": var(--text-muted),
+  
+  "border": var(--border),
+  "border-low": var(--border-low),
+  "divider": var(--divider),
+
+  "transparent": "transparent", 
+);

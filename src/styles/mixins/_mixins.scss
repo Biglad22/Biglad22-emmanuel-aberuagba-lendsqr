@@ -1,0 +1,123 @@
+@use "../tokens/token_radius" as radius;
+@use "../tokens/token.size" as sizes;
+@use "sass:map";
+
+
+@mixin card_surface(
+    $border-color:var(--border-low),
+    $border-radius:"sm",
+    $py: "s6",
+    $px:"s6"
+){
+    background-color: var(--surface);
+    border: 1px solid $border-color;
+    padding-block: map.get(sizes.$height-scale,  $py);
+    padding-inline:map.get(sizes.$width-scale,  $px);
+    box-shadow: 3px 5px 20px rgba(0, 0, 0, 0.04);
+    border-radius: map.get(radius.$radius,  $border-radius);
+}
+
+@mixin Component_Size($selector){
+    // SIZES
+    #{$selector}{
+        &.xs { padding: 0.4rem 0.8rem; }
+        &.sm { padding: 0.5rem 1rem; }
+        &.md { padding: 0.75rem 1.2rem; }
+        &.lg { padding: 1rem 1.5rem; }
+    }
+}
+
+// CUSTOM COLOR THEMES
+// THEMES
+@mixin custom-yellow() {
+  background-color: var(--custom-yellow);
+  color: var(--custom-yellow-foreground);
+}
+
+@mixin custom-purple() {
+  background-color: var(--custom-purple);
+  color: var(--custom-purple-foreground);
+}
+
+@mixin custom-lavender() {
+  background-color: var(--custom-lavender);
+  color: var(--custom-lavender-foreground);
+}
+
+@mixin custom-orange() {
+  background-color: var(--custom-orange);
+  color: var(--custom-orange-foreground);
+}
+
+@mixin custom-pink() {
+  background-color: var(--custom-pink);
+  color: var(--custom-pink-foreground);
+}
+
+@mixin custom-green() {
+  background-color: var(--custom-green);
+  color: var(--custom-green-foreground);
+}
+
+@mixin custom-red() {
+  background-color: var(--custom-red);
+  color: var(--custom-red-foreground);
+}
+
+
+//USER STATUS STYLE
+@mixin card_theme($selector){
+    #{$selector}{
+        &.purple { 
+           @include custom-purple();
+        }
+        &.lavender { 
+            @include custom-lavender();
+        }
+        &.orange { 
+            @include custom-orange();
+        }
+        &.pink { 
+            @include custom-pink();
+        }
+    } 
+        
+}
+
+//USER STATUS STYLE
+@mixin User_Status($selector){
+    #{$selector}{
+        &.inactive { 
+            background-color: var(--border-low);
+            @include Text_Emphasis($weight:400);
+        }
+        &.active { 
+            @include custom-green();
+        }
+        &.blacklisted { 
+            @include custom-red();
+        }
+        &.pending { 
+            @include custom-yellow();
+        }
+    }
+    
+}
+
+@mixin Text_Emphasis($color:var(--text), $weight){
+    color: $color;
+    font-weight: $weight;
+}
+
+
+@mixin Border_radius($border-radius:"sm"){
+    border-radius: map.get(radius.$radius, $border-radius);
+}
+
+
+// Rotation utility mixin
+@mixin rotate($deg: 0deg, $duration: 0.3s, $timing: ease) {
+  transform: rotate($deg);
+  transition: transform $duration $timing;
+}
+
