@@ -1,4 +1,3 @@
-import React from 'react'
 import NavBar from '../../components/navBar/NavBar'
 import SideBarWrapper from '../../components/sidebar/SideBarWrapper'
 import { Outlet } from 'react-router-dom'

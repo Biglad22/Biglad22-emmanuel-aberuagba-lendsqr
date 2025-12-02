@@ -1,21 +1,16 @@
-import React, { useState, type ComponentProps } from "react";
+import React, { useState } from "react";
 import UserRow from "./UserRow";
 import TableColumnHeader from "./TableColumnHeader";
 import style from "./table.module.scss";
 import clsx from "clsx";
 import FilterForm from "../filterForm/FilterForm";
 import PageContentWrapper from "../../../ui/PageContentWrapper";
-import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
-import { faPlus } from "@fortawesome/free-solid-svg-icons";
-import { Button } from "../../../ui/Button";
 import { useClickOutside } from "../../../../hooks/useClickOutside";
 import type { UserType } from "../../../../types/userType";
 import type { UsersFilters } from "../../../../services/hooks/useUsersServices";
-import Pagination from "../../../ui/Paginator";
 
 type Props = {
   users: UserType[];
-  // callbacks/props to control filtering & pagination (provided by page container)
   onApplyFilters?: (filters?: UsersFilters) => void;
   currentFilters?: UsersFilters;
   page?: number;

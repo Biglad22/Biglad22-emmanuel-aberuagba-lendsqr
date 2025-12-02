@@ -1,4 +1,3 @@
-import React from 'react';
 import style from "./usersStatsCard.module.scss";
 import clsx from 'clsx';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';

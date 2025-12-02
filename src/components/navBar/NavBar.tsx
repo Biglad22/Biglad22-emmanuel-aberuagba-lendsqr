@@ -1,4 +1,3 @@
-import React from 'react'
 import { Link } from 'react-router-dom'
 import CurrentUserBadge from './CurrentUserBadge'
 import { Input } from '../ui/Input'
@@ -22,6 +21,7 @@ export default function NavBar({className=""}: Props) {
     )
     const {userName, profilePicture} = useSelector((state:RootState)=>state.userSession)
     const dispatch = useDispatch<AppDispatch>();
+    
 
   return (
     <nav className={wrapperClass}>

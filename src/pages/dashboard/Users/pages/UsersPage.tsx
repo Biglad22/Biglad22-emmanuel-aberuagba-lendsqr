@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import { useState } from "react";
 
 import PageTitle from "../../../../components/dashboard/ui/PageTitle";
 import UsersTable from "../../../../components/dashboard/users/usersTable/UsersTable";

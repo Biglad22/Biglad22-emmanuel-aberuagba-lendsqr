@@ -1,4 +1,3 @@
-import React from 'react'
 import PageTitle from '../components/dashboard/ui/PageTitle'
 import BackButton from '../components/dashboard/ui/BackButton'
 import images from '../assets/images'

@@ -1,4 +1,4 @@
-import React, { useEffect } from "react";
+import { useEffect } from "react";
 import axios from "axios";
 import api from "../services/api";
 import { useDispatch, useSelector } from "react-redux";

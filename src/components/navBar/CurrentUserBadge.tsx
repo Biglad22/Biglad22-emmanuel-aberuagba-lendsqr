@@ -1,4 +1,4 @@
-import React, { useState } from 'react'
+import { useState } from 'react'
 import images from '../../assets/images'
 import Menu from '../ui/Menu';
 import { useClickOutside } from '../../hooks/useClickOutside';

@@ -1,4 +1,3 @@
-import React from 'react'
 import { Button } from '../../components/ui/Button'
 import { Link } from 'react-router-dom'
 import { Input } from '../../components/ui/Input'
@@ -6,7 +5,7 @@ import useSignInService from '../../services/hooks/useSignInService'
 import { Controller } from 'react-hook-form'
 
 export default function SignInPage() {
-  const { handleSubmission, control, formState } = useSignInService();
+  const { handleSubmission, control} = useSignInService();
 
   return (
     <div className='space-y-s4 w-full'>

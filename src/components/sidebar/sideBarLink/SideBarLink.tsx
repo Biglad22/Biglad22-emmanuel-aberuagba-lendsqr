@@ -1,8 +1,9 @@
-import React, { type ElementType } from 'react'
 import { NavLink } from 'react-router-dom'
 import style from "./sideBarLinkStyle.module.scss"
 import clsx from 'clsx';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
+import { useDispatch } from 'react-redux';
+import { closeSidebar } from '../../../store/Slices/uiSlice';
 
 type Props = {
   to?:string;
@@ -20,16 +21,23 @@ export default function SideBarLink({title, to, icon: Icon,  onClick}: Props) {
     generalClass
   )
 
+  const dispatch = useDispatch()
+
+  const handleClick = ()=>{
+    dispatch(closeSidebar())
+    onClick?.()
+  }
+
   if(to){
     return (
-      <NavLink className={({ isActive }) => classes(isActive)} to={to}>
+      <NavLink onClick={handleClick} className={({ isActive }) => classes(isActive)} to={to}>
           {Icon && (<FontAwesomeIcon icon={Icon} />)}
           <span>{title}</span>
       </NavLink>
     )
   }
   else if(onClick){
-    return (<button onClick={onClick} className={`text-secondary ${style["hoverable"]} ${generalClass} ${style["wrapper"]}`}>
+    return (<button onClick={handleClick} className={`text-secondary ${style["hoverable"]} ${generalClass} ${style["wrapper"]}`}>
       {Icon && (<FontAwesomeIcon icon={Icon} />)}
       <span>{title}</span>
     </button>)

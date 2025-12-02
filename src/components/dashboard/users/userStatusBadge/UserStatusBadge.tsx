@@ -1,4 +1,3 @@
-import React from 'react'
 import type { UserStatus } from '../../../../types/userType'
 import style from "./userStatus.module.scss"
 import clsx from 'clsx';

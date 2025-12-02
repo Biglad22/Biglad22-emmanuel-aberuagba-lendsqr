@@ -1,4 +1,4 @@
-import React, { type ComponentProps } from 'react'
+import { type ComponentProps } from 'react'
 import SingleInformation from './SingleInformation';
 import clsx from 'clsx';
 import style from "./groupedInformation.module.scss"

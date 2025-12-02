@@ -1,5 +1,5 @@
 import { keepPreviousData, useQuery } from "@tanstack/react-query";
-import React, { useMemo } from "react";
+import { useMemo } from "react";
 import { getUsersService, type GetUsersParams } from "../usersDataServices/getUsersService";
 import { getUsersAnalyticsService } from "../usersDataServices/getUserAnalyticsService";
 import { useSelector } from "react-redux";

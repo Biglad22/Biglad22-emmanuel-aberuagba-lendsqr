@@ -1,4 +1,4 @@
-import React, { useState, useRef, useEffect, type ReactNode } from "react";
+import React, { useState, type ReactNode } from "react";
 import Menu from "./Menu";
 import styles from "../../styles/componentsStyles/Input.module.scss";
 import clsx from "clsx";

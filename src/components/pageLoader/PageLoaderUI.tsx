@@ -1,4 +1,3 @@
-import React from "react";
 import "./PageLoader.scss";
 import PageLoaderBars from "./PageLoaderBars";
 

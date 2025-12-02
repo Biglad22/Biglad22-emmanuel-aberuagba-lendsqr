@@ -1,4 +1,4 @@
-import React, { useRef, useState } from 'react'
+import React, {  useState } from 'react'
 import type { UserType } from '../../../../types/userType'
 import UserStatusBadge from '../userStatusBadge/UserStatusBadge';
 import { Button } from '../../../ui/Button';
@@ -7,7 +7,7 @@ import { useClickOutside } from '../../../../hooks/useClickOutside';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import { faEllipsisV, faEye, faUserCheck, faUserXmark } from '@fortawesome/free-solid-svg-icons';
 import { useNavigate } from 'react-router-dom';
-import type { RootState } from '../../../../store/store';
+
 
 type Props = {} & UserType;
 
