@@ -61,7 +61,7 @@ All API requests automatically use:
 
 - **Hosting Platform:** Netlify  
 - **GitHub Username:** Biglad22  
-- **Repository Name:** lendsqr-fe-test  
+- **Repository Name:** Biglad22-emmanuel-aberuagba-lendsqr  
 
 ---
 
